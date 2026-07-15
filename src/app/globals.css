@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Design System Tokens ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand Colors */
+  --color-addict-blue: #0F4182;
+  --color-denim-pop: #0F4182;
+  --color-rust-pop: #DB8435;
+  --color-acid-yellow: #E8FF3D;
+  --color-ink-black: #000000;
+  --color-bone-white: #F5F3EE;
+  --color-stone: #dcd7cc;
+  --color-grit-grey: #5C5C63;
+
+  /* Fonts */
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink-black);
+  color: var(--color-bone-white);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-denim-pop);
+  color: var(--color-bone-white);
+}
+
+/* ── Focus ring for accessibility ── */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-denim-pop);
+  outline-offset: 2px;
+}
+
+/* ── Hide Scrollbar but keep functionality ── */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Marquee Animation ── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ── Typewriter Cursor Blink ── */
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 0.7s step-end infinite;
+}
+
+/* ── Removed Stitch Hover Effects ── */
+
+
+
+
+/* ── Removed Denim Effects ── */
+
+
+/* ── Unified dashed line ── */
+.dashed-line {
+  border: none;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-rust-pop) 0,
+    var(--color-rust-pop) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* ── Glass Components ── */
+.black-glass {
+  @apply bg-ink-black/60 backdrop-blur-sm border-white/20;
 }

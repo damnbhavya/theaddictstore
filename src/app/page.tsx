@@ -1,65 +1,131 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import EmailForm from "@/components/EmailForm";
+import Marquee from "@/components/Marquee";
+import Footer from "@/components/Footer";
+
+const blurFadeUp = {
+  hidden: { opacity: 0, y: 24, filter: "blur(10px)" },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      delay: 0.18 * i,
+      duration: 0.75,
+      ease: "easeOut" as const,
+    },
+  }),
+};
+
+const fadeIn = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      delay: 0.4,
+      duration: 0.9,
+      ease: "easeOut" as const,
+    },
+  },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Navbar />
+
+      {/* Hero Section – Everything sticks together and scrolls normally */}
+      <div className="relative w-full min-h-[100svh] flex flex-col pt-16 sm:pt-20 lg:pt-24 pb-8 overflow-hidden bg-ink-black">
+        {/* Denim Background Image for this section only */}
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="/background.png" 
+            alt="Denim Background" 
+            fill 
+            className="object-cover object-center" 
+            priority 
+          />
+          {/* Vignette overlay */}
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,transparent_30%,rgba(5,8,20,0.5)_100%)]" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Character Image – Anchored to Bottom Right of Hero Section */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeIn}
+          className="absolute bottom-0 right-[10%] xl:right-[15%] 2xl:right-[20%] z-10 pointer-events-none hidden lg:block"
+        >
+          <Image
+            src="/character.png"
+            alt="The Addict – Denim Streetwear"
+            width={1200}
+            height={1600}
+            priority
+            className="h-[75vh] xl:h-[80vh] 2xl:h-[85vh] w-auto object-contain object-bottom"
+          />
+        </motion.div>
+
+        {/* Hero Content – Left Side on Desktop */}
+        <div className="relative z-20 flex-1 px-4 md:px-6 lg:px-12 flex flex-col justify-center max-w-7xl mx-auto w-full">
+          <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-8 lg:gap-3 xl:gap-4 lg:w-1/2 lg:-ml-8 xl:-ml-16 2xl:-ml-24">
+            
+            {/* Headline Image */}
+            <motion.div
+              custom={1}
+              initial="hidden"
+              animate="visible"
+              variants={blurFadeUp}
+              className="w-full max-w-[18rem] sm:max-w-[22rem] md:max-w-md lg:max-w-sm xl:max-w-md mt-0"
+            >
+              <h1 className="sr-only">Coming Soon – The Addict Streetwear</h1>
+              <Image
+                src="/coming soon.png"
+                alt="Coming Soon"
+                width={1400}
+                height={900}
+                priority
+                className="w-full h-auto object-contain"
+              />
+            </motion.div>
+
+
+
+            {/* Sub-text */}
+            <motion.p
+              custom={3}
+              initial="hidden"
+              animate="visible"
+              variants={blurFadeUp}
+              className="text-sm sm:text-base text-bone-white/80 max-w-xs sm:max-w-md md:max-w-lg lg:max-w-md leading-relaxed font-medium"
+            >
+              The Addict is being stitched together right now.
+            </motion.p>
+
+            {/* Signup Card */}
+            <motion.div
+              custom={4}
+              initial="hidden"
+              animate="visible"
+              variants={blurFadeUp}
+              className="w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-lg mt-0"
+            >
+              <EmailForm />
+            </motion.div>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Marquee Ticker */}
+      <Marquee />
+
+      {/* Footer */}
+      <Footer />
+    </>
   );
 }
