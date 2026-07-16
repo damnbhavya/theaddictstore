@@ -9,6 +9,28 @@ export async function onRequestPost(context) {
   }
 
   const email = (body.email || "").trim().toLowerCase();
+  const turnstileToken = body.turnstileToken;
+
+  if (!turnstileToken) {
+    return new Response(JSON.stringify({ error: "Verification required" }), { status: 400 });
+  }
+
+  // Verify Turnstile token with Cloudflare before doing anything else
+  const turnstileVerify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: turnstileToken,
+      remoteip: request.headers.get("CF-Connecting-IP"),
+    }),
+  });
+
+  const turnstileResult = await turnstileVerify.json();
+
+  if (!turnstileResult.success) {
+    return new Response(JSON.stringify({ error: "Verification failed" }), { status: 403 });
+  }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailPattern.test(email)) {
