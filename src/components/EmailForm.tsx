@@ -57,11 +57,12 @@ export default function EmailForm() {
       setStatus("success");
       setEmail("");
     } catch {
+      setErrorMsg("Something went wrong. Try again.");
+      setStatus("error");
+    } finally {
       if (typeof window !== 'undefined' && (window as any).turnstile) {
         (window as any).turnstile.reset();
       }
-      setErrorMsg("Something went wrong. Try again.");
-      setStatus("error");
     }
   };
 
@@ -79,6 +80,11 @@ export default function EmailForm() {
       >
         {/* We use a relative wrapper to ensure form and success states take exact same space */}
         <div className="relative w-full">
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+          <div className="absolute opacity-0 pointer-events-none -z-10">
+            <div className="cf-turnstile" data-sitekey="0x4AAAAAAD3GnKwlEgsR7VZz" data-size="invisible"></div>
+          </div>
+
           <AnimatePresence mode="wait">
             {status === "success" ? (
               <motion.div
@@ -121,11 +127,6 @@ export default function EmailForm() {
                 <div className="font-[family-name:var(--font-jetbrains)] text-bone-white/90 text-sm md:text-base uppercase tracking-widest leading-relaxed text-left">
                   <p>Subscribe to our mail</p>
                   <p>Be the first to know.</p>
-                </div>
-
-                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-                <div className="absolute opacity-0 pointer-events-none -z-10">
-                  <div className="cf-turnstile" data-sitekey="0x4AAAAAAD3GnKwlEgsR7VZz" data-size="invisible"></div>
                 </div>
 
                 <div className="flex w-full black-glass border group focus-within:border-white/40 transition-colors">
