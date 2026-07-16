@@ -62,7 +62,7 @@ export async function onRequestPost(context) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "The Addict <no-reply@send.theaddict.store>",
+      from: "The Addict <no-reply@theaddict.store>",
       to: email,
       subject: "You're on the list",
       html: "<p>Thanks for signing up. We'll let you know the moment The Addict drops.</p>",
