@@ -48,26 +48,33 @@ export async function onRequestPost(context) {
     body: JSON.stringify({ email }),
   });
 
+  let isDuplicate = false;
   if (!supabaseRes.ok) {
     const errText = await supabaseRes.text();
-    if (!errText.includes("duplicate")) {
+    // PostgREST returns code 23505 or "duplicate key" for unique constraint violations
+    if (errText.includes("duplicate") || errText.includes("23505")) {
+      isDuplicate = true;
+    } else {
       return new Response(JSON.stringify({ error: "Could not save email" }), { status: 500 });
     }
   }
 
-await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: "The Addict Store <no-reply@theaddict.store>",
-      to: email,
-      subject: "You're on the list",
-      html: "<p>We don't do newsletters. We do drops.</p><p>The Addict Store launches soon, and you'll know before anyone else does.</p><p>— The Addict Store</p>",
-    }),
-  });
+  // Only send the welcome email if they are a completely new subscriber
+  if (!isDuplicate) {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "The Addict Store <no-reply@theaddict.store>",
+        to: email,
+        subject: "You're on the list",
+        html: "<p>We don't do newsletters. We do drops.</p><p>The Addict Store launches soon, and you'll know before anyone else does.</p><p>— The Addict Store</p>",
+      }),
+    });
+  }
 
   return new Response(JSON.stringify({ success: true }), {
     status: 200,
