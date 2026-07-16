@@ -37,13 +37,19 @@ export default function EmailForm() {
 
     setStatus("loading");
 
-    // Will connect to Cloudflare Worker on deploy
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+
+      if (!res.ok) throw new Error('Failed');
+
       setStatus("success");
       setEmail("");
     } catch {
-      setErrorMsg("Something broke. Give it another shot.");
+      setErrorMsg("Something went wrong. Try again.");
       setStatus("error");
     }
   };
