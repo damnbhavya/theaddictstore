@@ -22,11 +22,18 @@ export default function Navbar() {
 
       {/* Right Side Items */}
       <div className="flex items-center gap-3 md:gap-4">
-        <motion.div
-          className="launching-btn hidden sm:flex items-center justify-center px-4 py-2 rounded-none bg-bone-white text-ink-black font-[family-name:var(--font-body)] font-medium text-xs md:text-sm cursor-default hover:bg-bone-white/80 transition-colors"
+        <motion.button
+          onClick={() => {
+            const input = document.getElementById("email-input");
+            if (input) {
+              input.scrollIntoView({ behavior: "smooth", block: "center" });
+              input.focus({ preventScroll: true });
+            }
+          }}
+          className="launching-btn hidden sm:flex items-center justify-center px-4 py-2 rounded-none bg-bone-white text-ink-black font-[family-name:var(--font-body)] font-medium text-xs md:text-sm cursor-pointer hover:bg-bone-white/80 transition-colors"
         >
           Launching Soon
-        </motion.div>
+        </motion.button>
     </div>
     </motion.nav >
   );

@@ -16,22 +16,8 @@ const blurFadeUp = {
     transition: {
       delay: 0.18 * i,
       duration: 0.75,
-      ease: "easeOut" as const,
     },
   }),
-};
-
-const fadeIn = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      delay: 0.4,
-      duration: 0.9,
-      ease: "easeOut" as const,
-    },
-  },
 };
 
 export default function Home() {
@@ -56,9 +42,10 @@ export default function Home() {
 
         {/* Character Image – Anchored to Bottom Right of Hero Section */}
         <motion.div
+          custom={2}
           initial="hidden"
           animate="visible"
-          variants={fadeIn}
+          variants={blurFadeUp}
           className="absolute bottom-0 right-[10%] xl:right-[15%] 2xl:right-[20%] z-10 pointer-events-none hidden lg:block"
         >
           <Image
@@ -104,7 +91,7 @@ export default function Home() {
               variants={blurFadeUp}
               className="text-sm sm:text-base text-bone-white/80 max-w-xs sm:max-w-md md:max-w-lg lg:max-w-md leading-relaxed font-medium"
             >
-              <span className="font-bold uppercase bg-rust-pop text-bone-white px-1.5 py-0.5 mr-1">THE ADDICT</span> is being stitched together right now.
+              <span className="bg-rust-pop text-bone-white px-1.5 py-0.5 mr-1">The Addict</span> is being stitched together right now.
             </motion.p>
 
             {/* Signup Card */}
