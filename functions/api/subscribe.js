@@ -55,17 +55,17 @@ export async function onRequestPost(context) {
     }
   }
 
-  await fetch("https://api.resend.com/emails", {
+await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "The Addict <no-reply@theaddict.store>",
+      from: "The Addict Store <no-reply@theaddict.store>",
       to: email,
       subject: "You're on the list",
-      html: "<p>Thanks for signing up. We'll let you know the moment The Addict drops.</p>",
+      html: "<p>We don't do newsletters. We do drops.</p><p>The Addict Store launches soon, and you'll know before anyone else does.</p><p>— The Addict Store</p>",
     }),
   });
 

@@ -13,7 +13,7 @@ export default function Footer() {
     >
       <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-18 2xl:px-20 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p className="font-[family-name:var(--font-jetbrains)] text-[10px] md:text-xs text-bone-white/60 uppercase tracking-[0.1em]">
-          {year} The Addict. All rights reserved.
+          {year} The Addict Store. All rights reserved.
         </p>
 
         {/* Social links */}

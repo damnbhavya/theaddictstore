@@ -16,7 +16,7 @@ export default function Navbar() {
           className="font-[family-name:var(--font-oswald)] text-xl md:text-2xl font-extrabold tracking-tight text-bone-white uppercase"
           style={{ letterSpacing: "-0.02em" }}
         >
-          The Addict
+          The Addict Store
         </span>
       </div>
 

@@ -91,7 +91,7 @@ export default function Home() {
               variants={blurFadeUp}
               className="text-sm sm:text-base text-bone-white/80 max-w-xs sm:max-w-md md:max-w-lg lg:max-w-md leading-relaxed font-medium"
             >
-              <span className="bg-rust-pop text-bone-white px-1.5 py-0.5 mr-1">The Addict</span> is being stitched together right now.
+              <span className="bg-rust-pop text-bone-white px-1.5 py-0.5 mr-1">The Addict Store</span> is being stitched together right now.
             </motion.p>
 
             {/* Signup Card */}
