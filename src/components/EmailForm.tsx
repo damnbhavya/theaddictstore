@@ -124,7 +124,9 @@ export default function EmailForm() {
                 </div>
 
                 <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-                <div className="cf-turnstile" data-sitekey="0x4AAAAAAD3GnKwlEgsR7VZz" data-theme="dark"></div>
+                <div className="absolute opacity-0 pointer-events-none -z-10">
+                  <div className="cf-turnstile" data-sitekey="0x4AAAAAAD3GnKwlEgsR7VZz" data-size="invisible"></div>
+                </div>
 
                 <div className="flex w-full black-glass border group focus-within:border-white/40 transition-colors">
                   <input
