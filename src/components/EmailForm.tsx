@@ -72,7 +72,7 @@ export default function EmailForm() {
       <div
         className="w-full relative overflow-hidden p-5 sm:p-6 md:p-8 mt-1"
         style={{
-          backgroundImage: "url('/denim patch.png')",
+          backgroundImage: "url('/denim patch.webp')",
           backgroundSize: '100% 100%',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -102,7 +102,7 @@ export default function EmailForm() {
                 <div className="flex w-full black-glass border">
                   <button
                     onClick={() => setStatus('idle')}
-                    className="w-full px-4 py-2.5 sm:py-3 bg-transparent text-bone-white font-[family-name:var(--font-jetbrains)] text-sm md:text-base outline-none hover:bg-white/5 transition-colors uppercase tracking-widest text-left flex justify-between items-center"
+                    className="w-full px-4 py-2.5 sm:py-3 bg-transparent text-bone-white font-[family-name:var(--font-jetbrains)] text-sm md:text-base outline-none hover:bg-bone-white/5 transition-colors uppercase tracking-widest text-left flex justify-between items-center"
                   >
                     <span>Submit another email</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M5 12l7-7M5 12l7 7" /></svg>
@@ -129,7 +129,7 @@ export default function EmailForm() {
                   <p>Be the first to know.</p>
                 </div>
 
-                <div className="flex w-full black-glass border group focus-within:border-white/40 transition-colors">
+                <div className="flex w-full black-glass border group focus-within:border-bone-white/40 transition-colors">
                   <input
                     id="email-input"
                     type="email"

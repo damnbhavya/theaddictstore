@@ -108,5 +108,5 @@ summary:focus-visible {
 
 /* ── Glass Components ── */
 .black-glass {
-  @apply bg-ink-black/60 backdrop-blur-sm border-white/20;
+  @apply bg-ink-black/60 backdrop-blur-sm border-bone-white/20;
 }

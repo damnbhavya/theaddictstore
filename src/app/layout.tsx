@@ -23,7 +23,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Addict | Streetwear That Hits Different | Dropping Soon",
+  title: "The Addict Store | Coming Soon",
   description:
     "Indian streetwear for people who refuse to blend in. Bold, denim-led clothing from The Addict. First drop coming soon. Sign up for early access.",
   keywords: [

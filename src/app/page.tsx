@@ -30,7 +30,7 @@ export default function Home() {
         {/* Denim Background Image for this section only */}
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/background.png" 
+            src="/background.webp" 
             alt="Denim Background" 
             fill 
             className="object-cover object-center" 
@@ -49,8 +49,8 @@ export default function Home() {
           className="absolute bottom-0 right-[10%] xl:right-[15%] 2xl:right-[20%] z-10 pointer-events-none hidden lg:block"
         >
           <Image
-            src="/character.png"
-            alt="The Addict – Denim Streetwear"
+            src="/character.webp"
+            alt="The Addict Store – Denim Streetwear"
             width={1200}
             height={1600}
             priority
@@ -72,7 +72,7 @@ export default function Home() {
             >
               <h1 className="sr-only">Coming Soon – The Addict Streetwear</h1>
               <Image
-                src="/coming soon.png"
+                src="/coming soon.webp"
                 alt="Coming Soon"
                 width={1400}
                 height={900}
