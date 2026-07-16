@@ -89,7 +89,7 @@ export default function EmailForm() {
                 transition={{ duration: 0.3 }}
                 className="flex flex-col gap-4 sm:gap-6 w-full"
               >
-                <div className="font-[family-name:var(--font-jetbrains)] text-bone-white/90 text-sm md:text-base uppercase tracking-widest leading-relaxed">
+                <div className="font-[family-name:var(--font-jetbrains)] text-bone-white/90 text-sm md:text-base uppercase tracking-widest leading-relaxed text-left">
                   <p>You&apos;re on the list.</p>
                   <p>We&apos;ll hit you up soon.</p>
                 </div>
@@ -118,7 +118,7 @@ export default function EmailForm() {
                 noValidate
                 className="flex flex-col gap-4 sm:gap-6 w-full"
               >
-                <div className="font-[family-name:var(--font-jetbrains)] text-bone-white/90 text-sm md:text-base uppercase tracking-widest leading-relaxed">
+                <div className="font-[family-name:var(--font-jetbrains)] text-bone-white/90 text-sm md:text-base uppercase tracking-widest leading-relaxed text-left">
                   <p>Subscribe to our mail</p>
                   <p>Be the first to know.</p>
                 </div>
