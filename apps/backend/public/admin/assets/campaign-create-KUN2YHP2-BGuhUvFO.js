@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-C36TGGI7-Dkw0H8dB.js";import{j as r,R as t}from"./index-D_7F5HqJ.js";import"./chunk-F6ZOHZVB-C3h_kzqh.js";import"./chunk-ZNSPQGIO-C0KKx7Q3.js";import"./radio-group-C6QJs9Q-.js";import"./index-DiekRtHy.js";var n=()=>r.jsx(t,{children:r.jsx(o,{})});export{n as Component};
